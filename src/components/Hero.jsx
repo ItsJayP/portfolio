@@ -14,7 +14,7 @@ const Hero = () => {
         <div>
           <h1 className={`${styles.heroHeadText}`}>Hi, I am <span className='text-[#915eff]'>Jay</span></h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I am a university student aiming<br className='sm:block hidden' />to be Fullstack Web Developer
+            I am a university student aiming<br className='sm:block hidden' />to be Software Developer
           </p>
         </div>
       </div>

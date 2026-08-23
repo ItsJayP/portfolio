@@ -43,9 +43,9 @@ const About = () => {
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
-        className='mt-4 text-secondary text-[17px] max-w-3xl leading=[30px]'
+        className='mt-4 text-secondary text-[17px] max-w-3xl leading=[30px] justify-normal'
       >
-        Hello! I'm a passionate computer science student specializing in web development. With a solid foundation in HTML, CSS, and JavaScript, I create dynamic and interactive user experiences. I also have experience with front-end frameworks like React, as well as server-side technologies like Node.js and Express.
+        Hello! I'm a passionate computer science student with a minor in Mathematics. With a solid foundation in Data Analytics and Web Development, I create dynamic and interactive user experiences. I also have experience with Networks, Cyber Security, DevOps, Artifical Intelligence and Machine Learning.
       </motion.p>
 
       <div className='mt-20 flex flex-wrap gap-10'>
