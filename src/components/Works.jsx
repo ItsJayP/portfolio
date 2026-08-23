@@ -17,22 +17,22 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link, 
           scale: 1,
           speed: 450 
         }}
-        className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full"
+        className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full shadow-card transition-shadow duration-300 hover:shadow-[0_35px_120px_-15px_rgba(145,94,255,0.4)]"
       >
         <div className="relative w-full h-[230px]">
-          <img 
-            src={image} 
-            alt={name} 
-            className="w-full h-full object-cover, rounded-2xl"
+          <img
+            src={image}
+            alt={name}
+            className="w-full h-full object-cover rounded-2xl"
           />
           <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
             <div
               onClick={() => window.open(source_code_link, "_blank")}
-              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
+              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer transition-transform duration-200 hover:scale-110"
             >
-              <img 
-                src={github} 
-                alt="github" 
+              <img
+                src={github}
+                alt="github"
                 className="w-1/2 h-1/2 object-contain"
               />
             </div>
@@ -40,14 +40,15 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link, 
         </div>
 
         <div className="mt-5">
-          <div className="flex flex-wrap gap-2 justify-between">
+          <div className="flex flex-wrap gap-2 justify-between items-center">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
-            <div
+            <button
+              type="button"
               onClick={() => window.open(page_link, "_blank")}
-              className="w-20 h-10 flex justify-center items-center cursor-pointer font-medium"
+              className="flex items-center gap-1 px-4 py-2 rounded-full border border-[#915eff] text-[#915eff] text-[13px] font-semibold cursor-pointer transition-colors duration-200 hover:bg-[#915eff] hover:text-white"
             >
-              Visit
-            </div>
+              Visit <span aria-hidden="true">↗</span>
+            </button>
           </div>
           <p className="mt-2 text-secondary text-[14px]">{description}</p>
         </div>

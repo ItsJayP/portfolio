@@ -72,11 +72,13 @@ const handleSubmit = (e) => {
             </span>
 
             <input
-              type="text" 
+              type="text"
               name="name"
               value={form.name}
+              onChange={handleChange}
+              required
               placeholder="What's your name?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium'
+              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium transition-shadow duration-200 focus:ring-2 focus:ring-[#915eff]'
             />
           </label>
 
@@ -86,11 +88,13 @@ const handleSubmit = (e) => {
             </span>
 
             <input
-              type="email" 
+              type="email"
               name="email"
               value={form.email}
+              onChange={handleChange}
+              required
               placeholder="What's your email?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium'
+              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium transition-shadow duration-200 focus:ring-2 focus:ring-[#915eff]'
             />
           </label>
 
@@ -100,16 +104,19 @@ const handleSubmit = (e) => {
             </span>
 
             <textarea
-              rows="7" 
+              rows="7"
               name="message"
               value={form.message}
+              onChange={handleChange}
+              required
               placeholder="What do you want to say?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium'
+              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium resize-none transition-shadow duration-200 focus:ring-2 focus:ring-[#915eff]'
             />
           </label>
           <button
             type='submit'
-            className='bg-tertiary py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl'
+            disabled={loading}
+            className='bg-tertiary py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl transition-transform duration-200 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100'
           >
             {loading ? 'Sending...' : 'Send'}
           </button>
