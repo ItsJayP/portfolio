@@ -1,0 +1,363 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ------------------------------------------------------------------
+   Design tokens — "Glacier / Heat"
+   Cold, near-monochrome surfaces with a single thermal accent.
+   Every token is a CSS variable so JS (WebGL, GSAP) can read it too.
+------------------------------------------------------------------- */
+:root {
+  --ink: #0a0c0f; /* page background */
+  --ink-2: #111419; /* raised surfaces */
+  --ink-3: #1a1e25; /* hover surfaces */
+  --frost: #e6ecf1; /* primary text — 16.6:1 on ink */
+  --mist: #8d97a5; /* secondary text — 6.4:1 on ink (AA) */
+  --line: rgb(230 236 241 / 0.12);
+  --line-strong: rgb(230 236 241 / 0.28);
+  --heat: #ff4d1f; /* the one accent — 5.9:1 on ink (AA) */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --header-h: 4.5rem;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-frost: var(--frost);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-heat: var(--heat);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  /* Fluid type scale — clamp(min, preferred vw, max) */
+  --text-display: clamp(4.5rem, 17vw, 19rem);
+  --text-mega: clamp(3rem, 9vw, 9.5rem);
+  --text-h1: clamp(2.5rem, 6vw, 6rem);
+  --text-h2: clamp(2rem, 4.2vw, 4rem);
+  --text-lead: clamp(1.375rem, 2.6vw, 2.5rem);
+
+  --ease-expo: var(--ease-out-expo);
+  --ease-quart: var(--ease-in-out-quart);
+}
+
+/* ------------------------------ Base ------------------------------ */
+@layer base {
+  html {
+    background: var(--ink);
+    color: var(--frost);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--heat);
+    color: var(--ink);
+  }
+
+  /* One focus style for the whole site: visible, high-contrast, on-brand. */
+  :focus-visible {
+    outline: 2px solid var(--heat);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---------------------------- Utilities --------------------------- */
+@utility container-x {
+  width: 100%;
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  max-width: 120rem;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+@utility display-tight {
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+}
+
+/* Film grain: a single static SVG noise tile — adds material without a per-frame cost. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Underline that draws in from the left on hover/focus. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* ----------------------------- Marquee ---------------------------- */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------------------------- Preloader --------------------------- */
+/* The inline <head> script sets data-preloaded on repeat visits / reduced motion,
+   so the overlay never paints for those users (no flash, no JS wait). */
+html[data-preloaded] .preloader {
+  display: none;
+}
+
+/* ------------------------ Page transitions ------------------------ */
+/* Driven by React <ViewTransition> (see components/motion/PageTransition). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-out) {
+  animation: page-out 0.55s var(--ease-in-out-quart) both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 0.9s var(--ease-in-out-quart) 0.1s both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6vh) scale(0.98);
+    filter: blur(6px);
+  }
+}
+@keyframes page-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(8vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Shared-element morph for project images (work card → case-study hero). */
+::view-transition-group(.morph) {
+  animation-duration: 0.8s;
+  animation-timing-function: var(--ease-in-out-quart);
+}
+
+/* ------------------------- Reduced motion ------------------------- */
+/* Keep opacity changes (they aid comprehension), drop all positional motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  ::view-transition-old(.page-out),
+  ::view-transition-new(.page-in) {
+    animation: fade 0.2s linear both !important;
+  }
+  ::view-transition-old(.page-out) {
+    animation-direction: reverse !important;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hide the native cursor only when the custom one is active (fine pointer + motion allowed). */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"] {
+  cursor: none;
+}
+
+/* Prevent a flash of un-split text: hidden only when JS runs (html.js set inline in <head>)
+   and motion is allowed. SplitReveal un-hides the element the moment it has split it. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    visibility: hidden;
+  }
+}
+
+html.is-loading {
+  overflow: hidden;
+}
+
+/* Hero initial state (before the intro plays). The heading is painted — blurred, not hidden —
+   so it still counts as the Largest Contentful Paint at first paint. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero-title {
+    filter: blur(18px);
+  }
+  html.js [data-hero-fade] {
+    visibility: hidden;
+  }
+}
+@keyframes scrollcue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+/* ------------------ Selected work: horizontal track ------------------ */
+/* Layout switches with the same media queries the GSAP code uses, so the DOM is never
+   in a "horizontal but not animated" state. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hscroll-track {
+    flex-direction: row;
+    align-items: center;
+    width: max-content;
+    max-width: none;
+    height: 100svh;
+    gap: 5vw;
+    padding-top: var(--header-h);
+    padding-bottom: 0;
+  }
+  .hscroll-intro {
+    width: 34vw;
+    height: 66vh;
+  }
+  .hscroll-panel {
+    width: min(56vw, 105svh); /* keep 16:10 media + caption inside short, wide viewports */
+  }
+  .hscroll-outro {
+    width: 32vw;
+    padding-right: 6vw;
+  }
+  .hscroll-progress,
+  .hscroll-hint {
+    display: block;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .hscroll-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+  .hscroll-intro {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------- Case-study prose ------------------------- */
+.case-prose {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.7;
+  color: rgb(230 236 241 / 0.86);
+  max-width: 68ch;
+}
+.case-prose > * + * {
+  margin-top: 1.25em;
+}
+.case-prose strong {
+  color: var(--frost);
+  font-weight: 600;
+}
+.case-prose ul,
+.case-prose ol {
+  padding-left: 1.25em;
+}
+.case-prose ul {
+  list-style: none;
+}
+.case-prose ul > li {
+  position: relative;
+}
+.case-prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.75em;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 999px;
+  background: var(--heat);
+}
+.case-prose ol {
+  list-style: decimal;
+}
+.case-prose li + li {
+  margin-top: 0.5em;
+}
+.case-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  padding: 0.1em 0.35em;
+}
+.case-prose h3 {
+  color: var(--frost);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
+}
+
+/* SplitText line masks clip overflow; let them overhang so descenders (g, y, p) aren't cut
+   on tight display leading. */
+.split-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}

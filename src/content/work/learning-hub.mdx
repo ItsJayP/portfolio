@@ -1,0 +1,52 @@
+<Section n="01" title="Problem">
+
+Most course platforms do one thing: host video. I wanted to see how far a single, well-modelled Next.js app could go — **teaching, paying, tracking and testing** in one product — without stitching together separate services for each.
+
+Learning Hub lets instructors build courses out of chapters, upload video and attachments, set a price and publish. Students browse by category, buy a course, watch chapters, track their progress and quiz themselves with AI-generated questions.
+
+</Section>
+
+<Section n="02" title="Architecture">
+
+<Flow
+  steps={["Browser", "Next.js 13 App Router", "Prisma", "MySQL"]}
+  side={["Clerk (auth)", "Stripe (payments)", "Mux (video)", "UploadThing (files)", "OpenAI (quizzes)", "Stream (chat)"]}
+  caption="One Next.js app; third-party services at the edges, one relational model at the core."
+/>
+
+The app is split into App Router **route groups** — `(auth)`, `(course)` and `(dashboard)` — so each area gets its own layout while sharing one codebase. Server components read from the database directly through Prisma; mutations go through route handlers.
+
+<Facts
+  items={[
+    ["Data model", "Course, Chapter, Category, Attachment, Purchase, UserProgress, StripeCustomer, plus Game and Question for quizzes — all in Prisma."],
+    ["Video", "Chapter uploads become Mux assets; MuxData stores the asset and playback IDs for streaming."],
+    ["Payments", "Stripe Checkout; a Purchase row unlocks a course for a user."],
+    ["Instructor tools", "Drag-and-drop chapter ordering, rich-text descriptions, and an analytics page with revenue and sales charts."],
+  ]}
+/>
+
+</Section>
+
+<Section n="03" title="Key challenges">
+
+### Grading answers that aren't multiple choice
+
+Generating questions with OpenAI was the easy half. Grading **open-ended** answers fairly was harder: an exact string match fails anyone who phrases the right idea slightly differently. In open-ended mode, keyword extraction blanks out the key terms of the expected answer, the student fills the blanks, and their input is scored by string similarity — so a near-miss earns a percentage instead of a flat zero.
+
+### Keeping progress honest
+
+Progress is a `UserProgress` row per user per chapter, and a course's completion percentage is computed by counting completed rows against published chapters — derived, not stored, so there's nothing to drift out of sync.
+
+<Todo>Add the challenge you're proudest of in your own words — something that broke and how you debugged it. Also say what you built beyond any tutorial or reference you followed; interviewers will ask.</Todo>
+
+</Section>
+
+<Section n="04" title="Results & next steps">
+
+The platform is live at [next-learning-hub.vercel.app](https://next-learning-hub.vercel.app/), and the source is on [GitHub](https://github.com/JPy-UwU/LearningHub).
+
+If I rebuilt it today I'd move mutations to server actions with schema validation at the boundary, add end-to-end tests around the purchase → access flow (the one path that must never break), and cache course catalogue pages.
+
+<Todo>Add any real usage numbers (users, courses created, Lighthouse scores) if you have them.</Todo>
+
+</Section>

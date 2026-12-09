@@ -1,0 +1,37 @@
+<Section n="01" title="Problem">
+
+Product customizers usually show a flat mock-up and ask you to imagine the rest. TeeVibe puts a **3D shirt in the browser**: pick a colour, add a logo — upload your own or have AI generate one — and see it on the model straight away, from any angle.
+
+</Section>
+
+<Section n="02" title="Approach">
+
+<Flow
+  steps={["Controls (React)", "Shared state", "3D scene", "Shirt model + decal"]}
+  side={["AI image generation", "File upload"]}
+  caption="UI controls write to one shared state; the 3D scene reads from it every frame."
+/>
+
+The UI and the 3D scene never talk to each other directly. Both read from and write to a single shared state store, so the colour picker, the logo picker and the canvas stay in sync without prop-drilling through the render tree.
+
+<Todo>Confirm the libraries you used for the 3D scene (e.g. Three.js / React Three Fiber / drei) and state (e.g. Valtio), then add them to the stack in src/lib/projects.ts.</Todo>
+
+</Section>
+
+<Section n="03" title="Key challenges">
+
+- **Applying a logo to a curved surface.** A flat image laid on a shirt stretches at the seams; the logo has to be projected onto the mesh as a decal.
+- **Keeping 3D fast.** A heavy model or too many re-renders makes the page stutter, especially on laptops. Keeping frequently changing values out of React render cycles matters.
+- **Waiting for AI.** Image generation takes seconds; the UI needs a clear loading state and a sensible error if generation fails.
+
+<Todo>Pick the challenge you actually fought hardest with and expand it: what went wrong, how you found out, what fixed it.</Todo>
+
+</Section>
+
+<Section n="04" title="Results">
+
+Live at [tee-vibe.vercel.app](https://tee-vibe.vercel.app/) · source on [GitHub](https://github.com/JPy-UwU/TeeVibe).
+
+This project is where I got hooked on interactive 3D on the web — the same interest behind the frost shader on this site's home page.
+
+</Section>

@@ -1,0 +1,41 @@
+<Section n="01" title="Context">
+
+CanAI Garage is a Government of Canada AI innovation hub. From September 2025 to August 2026 I worked there as a **Full-Stack Developer Intern** through the Computer Science Placement & Internship Program (CSPIP), building and shipping production features on its AI products.
+
+Most of this work is internal, so this case study describes the engineering — the shape of the system, the constraints and how I worked — rather than showing screens.
+
+<Todo>Name the product area or problem you worked on in a way you're cleared to share (e.g. "an internal tool that helps analysts triage documents with LLMs"). One concrete sentence beats three vague ones.</Todo>
+
+</Section>
+
+<Section n="02" title="The stack">
+
+<Flow
+  steps={["React (Vite / Next.js)", "Django REST Framework API", "Python services", "Database"]}
+  side={["AI / ML models", "Auth", "CI"]}
+  caption="High-level shape — simplified and anonymised."
+/>
+
+The front ends were React — Vite for internal single-page tools, Next.js where routing and server rendering earned their keep. Behind them sat **Django REST Framework** APIs: serializers as the contract between the two halves, viewsets and permissions for access control.
+
+<Todo>Edit the diagram to match reality (DB engine, model hosting, auth provider, CI). Remove anything you can't disclose.</Todo>
+
+</Section>
+
+<Section n="03" title="How I worked">
+
+- **End to end ownership.** I took features from ticket to production: API design, serializers and permissions on the Django side, then the React UI and its loading, empty and error states.
+- **Contract first.** Agreeing on request/response shapes before writing either side kept front-end and back-end work unblocked in parallel.
+- **Government constraints are design constraints.** Security review, accessibility and data handling weren't afterthoughts; they shaped what we built.
+
+<Todo>Add 2–3 specific technical challenges you solved (e.g. a slow endpoint you profiled, a permission model you designed, a flaky test suite you fixed) — each as problem → what you did → result.</Todo>
+
+</Section>
+
+<Section n="04" title="Results">
+
+<Todo>Quantify at least one outcome: features shipped, users or teams served, latency or load time improved, test coverage added, hours saved. Recruiters skim for numbers.</Todo>
+
+What I took away: shipping inside a large organisation is mostly about clarity — clear API contracts, clear pull requests, and clear communication about trade-offs.
+
+</Section>

@@ -1,0 +1,48 @@
+<Section n="01" title="Problem">
+
+Generative-AI tools are easy to demo and hard to run as a business: every request costs money. Genius explores the **business plumbing** around AI — accounts, usage limits, subscriptions — as much as the AI itself.
+
+It bundles five tools behind one login: conversation and code generation (OpenAI), image generation (OpenAI), and music and video generation (Replicate).
+
+</Section>
+
+<Section n="02" title="Architecture">
+
+<Flow
+  steps={["Browser", "Next.js 13 App Router", "API route handlers", "Prisma", "MySQL"]}
+  side={["Clerk (auth)", "OpenAI", "Replicate", "Stripe (subscriptions)"]}
+  caption="Each tool is a thin route handler: authenticate → check quota → call the model → record usage."
+/>
+
+<Facts
+  items={[
+    ["Auth", "Clerk with email and social sign-in; middleware protects the dashboard routes."],
+    ["Free tier", "A per-user API-usage counter in MySQL (via Prisma) caps free generations."],
+    ["Billing", "Stripe monthly subscriptions; a webhook keeps the subscription record in sync, and Pro users skip the limit."],
+    ["UX", "Forms validated client-side with react-hook-form + zod, toast-based error handling, loading states for slow generations."],
+  ]}
+/>
+
+</Section>
+
+<Section n="03" title="Key challenges">
+
+### The quota check is the product
+
+Every route handler follows the same order: authenticate, check the subscription or remaining free quota, call the model, *then* increment usage — only on success, so a failed generation never costs the user a credit.
+
+### Webhooks are the source of truth
+
+Stripe redirects can be abandoned or replayed; webhooks can't be skipped. Subscription state is written only from the verified webhook, never from the client redirect.
+
+<Todo>Describe what you added or changed yourself beyond any tutorial you followed (a new tool, a refactor, rate limiting, tests). Be upfront — "built while following X, then extended with Y" reads as honest and confident.</Todo>
+
+</Section>
+
+<Section n="04" title="Results">
+
+Live at [genius-one-pearl.vercel.app](https://genius-one-pearl.vercel.app/) · source on [GitHub](https://github.com/JPy-UwU/genius).
+
+Next time: stream model responses token by token instead of waiting for the full completion, and move usage tracking into a single transactional helper so it can't be forgotten in a new route.
+
+</Section>
