@@ -44,7 +44,8 @@ export default function FrostField({ controls, reducedMotion, onReady, onFail }:
       stencil: false,
       powerPreference: "high-performance",
     });
-    if (!gl) {
+    // A context can already be lost (GPU reset, too many contexts) — fall back instead of failing later.
+    if (!gl || gl.isContextLost()) {
       onFail?.();
       return;
     }
@@ -67,8 +68,14 @@ export default function FrostField({ controls, reducedMotion, onReady, onFail }:
     const parallel = gl.getExtension("KHR_parallel_shader_compile");
 
     let disposed = false;
-    // Until setup finishes, cleanup just releases the context (covers unmount mid-compile).
-    let cleanup = () => gl.getExtension("WEBGL_lose_context")?.loseContext();
+    // Until setup finishes, cleanup only frees the program (covers unmount mid-compile).
+    // Never call WEBGL_lose_context here: in dev, React Strict Mode remounts on the *same* <canvas>,
+    // and a deliberately lost context can't be revived — the remount would get a dead context.
+    let cleanup = () => {
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    };
     const whenLinked = (cb: () => void) => {
       if (disposed) return;
       if (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
@@ -80,7 +87,12 @@ export default function FrostField({ controls, reducedMotion, onReady, onFail }:
 
     whenLinked(() => {
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        console.warn(gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(program));
+        if (!gl.isContextLost()) {
+          console.warn(
+            "[FrostField] shader link failed:",
+            gl.getProgramInfoLog(program) || gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || "(no log)",
+          );
+        }
         onFail?.();
         return;
       }
@@ -285,7 +297,8 @@ export default function FrostField({ controls, reducedMotion, onReady, onFail }:
         gl.deleteTexture(tex);
         gl.deleteBuffer(buf);
         gl.deleteProgram(program);
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
       };
     });
 
