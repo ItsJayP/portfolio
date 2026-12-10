@@ -151,7 +151,7 @@ export function Hero() {
               <span className="relative block h-6 w-px overflow-hidden bg-line" aria-hidden="true">
                 <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_1.8s_var(--ease-in-out-quart)_infinite] bg-frost motion-reduce:animate-none" />
               </span>
-              Scroll — move your cursor to thaw
+              Scroll — your cursor is a heat source
             </span>
           </div>
         </div>

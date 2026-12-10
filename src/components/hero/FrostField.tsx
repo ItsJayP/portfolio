@@ -27,7 +27,7 @@ const hexToRgb = (hex: string) => {
  * Raw WebGL fullscreen shader — no three.js needed for a single quad (saves ~130 KB).
  *
  * Performance budget, enforced in code:
- *  - Internal resolution capped at 1× DPR (frost is soft; retina adds cost, not quality).
+ *  - Internal resolution capped at 1.5× DPR (crisp 1px contours without 4K-retina cost).
  *  - Adaptive quality: if the first ~90 frames average > 20 ms, render scale drops (down to 0.5×).
  *  - Paused when off-screen (IntersectionObserver) or when the tab is hidden.
  *  - Reduced motion: one static frame, no loop, no trail.
@@ -46,6 +46,11 @@ export default function FrostField({ controls, reducedMotion, onReady, onFail }:
     });
     // A context can already be lost (GPU reset, too many contexts) — fall back instead of failing later.
     if (!gl || gl.isContextLost()) {
+      onFail?.();
+      return;
+    }
+    // fwidth() (for 1px antialiased contour lines) needs this in WebGL1. Supported almost everywhere.
+    if (!gl.getExtension("OES_standard_derivatives")) {
       onFail?.();
       return;
     }
@@ -139,7 +144,7 @@ export default function FrostField({ controls, reducedMotion, onReady, onFail }:
       let aspect = 1;
       const resize = () => {
         const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 1) * quality;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * quality; // thin lines need some retina
         canvas.width = Math.max(1, Math.round(rect.width * dpr));
         canvas.height = Math.max(1, Math.round(rect.height * dpr));
         aspect = rect.width / Math.max(1, rect.height);
