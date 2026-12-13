@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { bootScript } from "@/lib/boot-script";
@@ -11,14 +13,18 @@ import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 // Type system: Geist (display + UI), Geist Mono (labels/metadata), Instrument Serif italic (accents).
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
-const instrumentSerif = Instrument_Serif({
+// All self-hosted: no request to Google Fonts at dev or build time, so a flaky network can't
+// silently swap in fallback fonts. Geist comes from Vercel's `geist` package
+// (exposes --font-geist-sans / --font-geist-mono); Instrument Serif (OFL) lives in ./fonts.
+const geistSans = GeistSans;
+const geistMono = GeistMono;
+const instrumentSerif = localFont({
   variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
+  src: [
+    { path: "./fonts/InstrumentSerif-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/InstrumentSerif-Italic.woff2", weight: "400", style: "italic" },
+  ],
 });
 
 export const metadata: Metadata = {

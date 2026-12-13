@@ -100,7 +100,7 @@ void main() {
   h += smoothstep(0.0, 1.0, trail) * 0.32;                         // heat raises the terrain → contours bend around the cursor
 
   // Contours get denser as you scroll away (like zooming out of the map).
-  float density = mix(11.0, 18.0, uScroll);
+  float density = mix(18.0, 28.0, uScroll); // contours per unit of height — raise for more lines
   float v = h * density;
   float minor = isoline(v, 0.75);            // hairline
   float major = isoline(v / 5.0, 1.15);      // every 5th contour, slightly heavier
@@ -114,7 +114,7 @@ void main() {
   float reveal = 1.0 - smoothstep(R - 0.45, R, r);
 
   float heat = smoothstep(0.03, 0.35, trail);
-  float alpha = minor * 0.075 + major * 0.11;
+  float alpha = minor * 0.065 + major * 0.11;
   alpha *= 1.0 + heat * 4.0;                 // lines glow warmer and brighter near the heat
   alpha *= 1.0 - 0.7 * smoothstep(0.35, 1.25, r); // vignette
   alpha *= (1.0 - uScroll * 0.55) * reveal;
