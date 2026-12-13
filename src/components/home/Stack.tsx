@@ -8,7 +8,7 @@ export function Stack() {
     <section aria-labelledby="stack-heading" className="container-x pt-[clamp(6rem,14vw,12rem)] pb-[clamp(3rem,7vw,6rem)]">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionLabel index="03">Toolkit</SectionLabel>
+          <SectionLabel index="04">Toolkit</SectionLabel>
           <SplitReveal as="h2" id="stack-heading" className="mt-8 text-[length:var(--text-h2)] leading-[0.95] font-semibold tracking-[-0.045em]">
             Tools I reach for <em className="font-serif font-normal tracking-normal">daily</em>
           </SplitReveal>

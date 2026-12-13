@@ -7,6 +7,7 @@ import { projects } from "@/lib/projects";
 import { ProjectMedia } from "@/components/work/ProjectMedia";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SplitReveal } from "@/components/motion/SplitReveal";
+import { AnchorLink } from "@/components/motion/AnchorLink";
 
 /**
  * Selected work.
@@ -82,7 +83,7 @@ export function SelectedWork() {
   );
 
   return (
-    <section ref={root} aria-label="Selected work" className="relative overflow-hidden">
+    <section ref={root} id="work" tabIndex={-1} aria-label="Selected work" className="relative overflow-hidden outline-none">
       <div ref={track} className="hscroll-track container-x flex flex-col gap-20 pb-24">
         {/* Intro panel */}
         <div className="hscroll-intro flex shrink-0 flex-col justify-between gap-10">
@@ -125,16 +126,16 @@ export function SelectedWork() {
         ))}
 
         <div className="hscroll-outro flex shrink-0 items-center">
-          <Link
-            href="/work"
+          <AnchorLink
+            href="/#contact"
             className="group flex items-center gap-6 text-[length:var(--text-h2)] font-medium tracking-[-0.04em]"
-            data-cursor="Index"
+            data-cursor="Say hi"
           >
-            <span className="link-draw">All work</span>
+            <span className="link-draw">Let&apos;s talk</span>
             <span className="inline-flex size-[1.4em] items-center justify-center rounded-full border border-line-strong text-[0.5em] transition-colors duration-500 group-hover:border-heat group-hover:bg-heat group-hover:text-ink">
               →
             </span>
-          </Link>
+          </AnchorLink>
         </div>
       </div>
 

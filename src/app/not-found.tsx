@@ -28,7 +28,7 @@ export default function NotFound() {
             </Link>
           </Magnetic>
           <Magnetic>
-            <Link href="/work" className="inline-flex rounded-full border border-line-strong px-7 py-4 hover:border-frost">
+            <Link href="/#work" className="inline-flex rounded-full border border-line-strong px-7 py-4 hover:border-frost">
               See the work
             </Link>
           </Magnetic>

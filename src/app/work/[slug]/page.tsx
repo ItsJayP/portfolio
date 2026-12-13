@@ -78,7 +78,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <Body />
           </div>
 
-          <Link href="/work" className="group label inline-block pb-16 text-frost!">
+          <Link href="/#work" className="group label inline-block pb-16 text-frost!">
             <RollText>← All work</RollText>
           </Link>
         </div>

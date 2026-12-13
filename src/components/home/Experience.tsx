@@ -1,24 +1,16 @@
-import Link from "next/link";
 import { experience } from "@/lib/profile";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { RollText } from "@/components/ui/RollText";
 
-export function Experience({ index = "04", showLink = true }: { index?: string; showLink?: boolean }) {
+export function Experience() {
   return (
     <section aria-labelledby="exp-heading" className="container-x py-[clamp(5rem,12vw,10rem)]">
-      <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <SectionLabel index={index}>Experience</SectionLabel>
+      <div className="mb-14">
+
+          <SectionLabel index="03">Experience</SectionLabel>
           <SplitReveal as="h2" id="exp-heading" className="mt-8 text-[length:var(--text-h2)] leading-[0.95] font-semibold tracking-[-0.045em]">
             Where I&apos;ve worked
           </SplitReveal>
-        </div>
-        {showLink && (
-          <Link href="/about" className="group label text-frost!">
-            <RollText>Full story →</RollText>
-          </Link>
-        )}
       </div>
 
       <ol>

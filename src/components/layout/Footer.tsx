@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AnchorLink } from "@/components/motion/AnchorLink";
 import { site, nav } from "@/lib/site";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { RollText } from "@/components/ui/RollText";
@@ -24,9 +24,9 @@ export function Footer() {
           <ul className="space-y-1.5">
             {[{ href: "/", label: "Home" }, ...nav].map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="group text-sm">
+                <AnchorLink href={n.href} className="group text-sm">
                   <RollText>{n.label}</RollText>
-                </Link>
+                </AnchorLink>
               </li>
             ))}
           </ul>

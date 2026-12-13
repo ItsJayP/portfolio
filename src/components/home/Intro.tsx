@@ -1,17 +1,20 @@
-import Link from "next/link";
 import { ScrubWords } from "@/components/motion/ScrubWords";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Magnetic } from "@/components/motion/Magnetic";
-import { RollText } from "@/components/ui/RollText";
 import { site } from "@/lib/site";
 
+/** (01) About — the profile, the story, the facts. Nav target: /#about. */
 export function Intro() {
   return (
-    <section aria-labelledby="intro-heading" className="container-x pt-[clamp(6rem,16vw,14rem)] pb-[clamp(2rem,5vw,4rem)]">
+    <section
+      id="about"
+      tabIndex={-1}
+      aria-labelledby="about-heading"
+      className="container-x pt-[clamp(6rem,16vw,14rem)] pb-[clamp(2rem,5vw,4rem)] outline-none"
+    >
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-3">
-          <SectionLabel index="01">Profile</SectionLabel>
-          <h2 id="intro-heading" className="sr-only">
+          <SectionLabel index="01">About</SectionLabel>
+          <h2 id="about-heading" className="sr-only">
             About Jay
           </h2>
         </div>
@@ -21,6 +24,21 @@ export function Intro() {
             production React and Django REST at CanAI Garage, a Government of Canada AI hub. I like APIs that are
             boring to operate and interfaces that feel effortless.
           </ScrubWords>
+
+          {/* TODO: rewrite in your own voice — this is a factual first draft. */}
+          <div className="mt-14 grid gap-8 text-lg leading-relaxed text-frost/80 md:grid-cols-2">
+            <p>
+              What keeps me in this field is the moment a whole system clicks — a schema that makes the queries
+              obvious, an API that&apos;s hard to misuse, an interface that gets out of the way. At CanAI Garage
+              that meant React front ends, Django REST Framework APIs, production deploys and the code reviews in
+              between.
+            </p>
+            <p>
+              Before that, years on the floor at The Home Depot taught me the other half of the job — listening to
+              what someone actually needs, then translating it into something concrete. It turns out that&apos;s
+              most of software engineering too.
+            </p>
+          </div>
 
           <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 md:grid-cols-4">
             {[
@@ -35,18 +53,6 @@ export function Intro() {
               </div>
             ))}
           </dl>
-
-          <div className="mt-12">
-            <Magnetic>
-              <Link
-                href="/about"
-                className="group inline-flex items-center gap-3 rounded-full border border-line-strong px-6 py-3 text-sm transition-colors duration-300 hover:border-frost"
-              >
-                <RollText>More about me</RollText>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </Magnetic>
-          </div>
         </div>
       </div>
     </section>

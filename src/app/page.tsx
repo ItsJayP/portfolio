@@ -4,17 +4,18 @@ import { Intro } from "@/components/home/Intro";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Stack } from "@/components/home/Stack";
 import { Experience } from "@/components/home/Experience";
-import { ContactCTA } from "@/components/home/ContactCTA";
+import { Contact } from "@/components/home/Contact";
 
 export default function HomePage() {
   return (
     <PageTransition>
       <Hero />
+      {/* One continuous page: About → Work → Experience → Toolkit → Contact. */}
       <Intro />
       <SelectedWork />
-      <Stack />
       <Experience />
-      <ContactCTA />
+      <Stack />
+      <Contact />
     </PageTransition>
   );
 }

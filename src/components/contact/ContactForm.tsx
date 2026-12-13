@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useId } from "react";
-import { sendMessage, type ContactState } from "@/app/contact/actions";
+import { sendMessage, type ContactState } from "@/lib/contact-action";
 
 const initial: ContactState = { status: "idle" };
 

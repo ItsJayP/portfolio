@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Let .mdx files be imported as React components (case studies live in src/content/work).
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+  // The old standalone pages are now sections of the home page.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/lib/site";
@@ -8,6 +7,7 @@ import { gsap, useGSAP, ScrollTrigger, MQ } from "@/lib/gsap";
 import { RollText } from "@/components/ui/RollText";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useLenis } from "@/components/motion/SmoothScroll";
+import { AnchorLink } from "@/components/motion/AnchorLink";
 
 export function Header() {
   const pathname = usePathname();
@@ -17,6 +17,30 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
+  const [section, setSection] = useState<string | null>(null);
+
+  // Scroll-spy: the nav dot follows whichever home section crosses the middle of the viewport.
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const visible = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target.id);
+          else visible.delete(e.target.id);
+        }
+        setSection([...nav].reverse().find((n) => visible.has(n.id))?.id ?? null);
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    for (const n of nav) {
+      const el = document.getElementById(n.id);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
+  }, [pathname]);
+  // Case studies live under /work, so "Work" stays lit while reading one.
+  const activeId = pathname === "/" ? section : pathname.startsWith("/work/") ? "work" : null;
 
   // Once the page scrolls, the bar gets a frosted backing so it never collides with content.
   useEffect(() => {
@@ -104,12 +128,12 @@ export function Header() {
         className={`transition-[background-color,backdrop-filter,border-color] duration-500 ${scrolled && !open ? "border-b border-line bg-ink/75 backdrop-blur-md" : "border-b border-transparent"}`}
       >
         <div className="container-x flex h-[var(--header-h)] items-center justify-between">
-          <Link href="/" className="group flex items-baseline gap-3" aria-label={`${site.shortName} — home`}>
+          <AnchorLink href="/" className="group flex items-baseline gap-3" aria-label={`${site.shortName} — home`}>
             <span className="text-lg font-semibold tracking-[-0.04em]">
               <RollText>Jay Patel</RollText>
             </span>
             <span className="label hidden sm:inline">Portfolio ’26</span>
-          </Link>
+          </AnchorLink>
 
           <div className="hidden items-center gap-2 md:flex">
             <span className="label mr-6 hidden items-center gap-2 lg:flex">
@@ -122,20 +146,20 @@ export function Header() {
             <nav aria-label="Primary">
               <ul className="flex items-center gap-1">
                 {nav.map((item) => {
-                  const active = pathname === item.href || pathname.startsWith(item.href + "/");
+                  const active = activeId === item.id;
                   return (
                     <li key={item.href}>
                       <Magnetic strength={0.25}>
-                        <Link
+                        <AnchorLink
                           href={item.href}
-                          aria-current={active ? "page" : undefined}
+                          aria-current={active ? "location" : undefined}
                           className="group relative block px-3 py-2 text-sm"
                         >
                           <RollText>{item.label}</RollText>
                           <span
                             className={`absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-heat transition-transform duration-500 ease-expo ${active ? "scale-100" : "scale-0"}`}
                           />
-                        </Link>
+                        </AnchorLink>
                       </Magnetic>
                     </li>
                   );
@@ -176,14 +200,15 @@ export function Header() {
           <ul className="space-y-2">
             {[{ href: "/", label: "Home" }, ...nav].map((item, i) => (
               <li key={item.href} className="overflow-hidden">
-                <Link
+                <AnchorLink
                   href={item.href}
+                  onClick={() => setOpen(false)}
                   data-menu-item
                   className="flex items-baseline gap-4 text-[clamp(3rem,14vw,5rem)] leading-[1] font-medium tracking-[-0.05em]"
                 >
                   <span className="label">0{i + 1}</span>
                   {item.label}
-                </Link>
+                </AnchorLink>
               </li>
             ))}
           </ul>

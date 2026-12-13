@@ -33,8 +33,9 @@ export const site = {
   },
 } as const;
 
+/** One long page: each nav item is a section on the home page, in scroll order. */
 export const nav = [
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#about", id: "about", label: "About" },
+  { href: "/#work", id: "work", label: "Work" },
+  { href: "/#contact", id: "contact", label: "Contact" },
 ] as const;
