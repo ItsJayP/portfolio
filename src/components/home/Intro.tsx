@@ -21,11 +21,10 @@ export function Intro() {
         <div className="lg:col-span-9">
           <ScrubWords className="text-[length:var(--text-lead)] leading-[1.12] tracking-[-0.03em] text-balance">
             Computer Science at the University of Saskatchewan, graduating December 2026. A year shipping
-            production React and Django REST at CanAI Garage, a Government of Canada AI hub. I like APIs that are
-            boring to operate and interfaces that feel effortless.
+            production React and Django REST at CanAI Garage, a Government of Canada AI hub. I like to read books, 
+            listen to music and challange myself to create creative solutions.
           </ScrubWords>
 
-          {/* TODO: rewrite in your own voice — this is a factual first draft. */}
           <div className="mt-14 grid gap-8 text-lg leading-relaxed text-frost/80 md:grid-cols-2">
             <p>
               What keeps me in this field is the moment a whole system clicks — a schema that makes the queries

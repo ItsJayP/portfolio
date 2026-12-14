@@ -22,9 +22,8 @@ export const site = {
   availabilityShort: "Available Jan 2027",
   email: "jay.patel.py@gmail.com",
   socials: {
-    github: "https://github.com/JPy-UwU",
-    // TODO: replace with your LinkedIn profile URL.
-    linkedin: "https://www.linkedin.com/in/",
+    github: "https://github.com/ItsJayP",
+    linkedin: "https://www.linkedin.com/in/jaykumar-patel-32732722a",
   },
   education: {
     school: "University of Saskatchewan",

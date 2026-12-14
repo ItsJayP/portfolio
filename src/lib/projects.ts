@@ -23,7 +23,7 @@ export const projects: Project[] = [
     summary:
       "Full-stack engineering on AI products at a Government of Canada innovation hub — React front ends on Django REST APIs, shipped to production.",
     year: "2025–26",
-    role: "Full-Stack Developer Intern (CSPIP)",
+    role: "Full-Stack Developer Intern",
     category: "Internship · Government AI",
     stack: ["React", "Next.js", "Vite", "TypeScript", "Django REST Framework", "Python"],
     links: {},
