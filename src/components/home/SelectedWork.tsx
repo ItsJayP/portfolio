@@ -102,7 +102,7 @@ export function SelectedWork() {
 
         {projects.map((p, i) => (
           <article key={p.slug} className="hscroll-panel shrink-0">
-            <Link href={`/work/${p.slug}`} className="group block" data-cursor="View case">
+            <Link prefetch href={`/work/${p.slug}`} className="group block" data-cursor="View case">
               <div data-card-media className="overflow-hidden">
                 <div data-parallax className="scale-[1.14]">
                   <ProjectMedia

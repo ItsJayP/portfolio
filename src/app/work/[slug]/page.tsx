@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ProjectMedia } from "@/components/work/ProjectMedia";
@@ -24,17 +25,35 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
-  const { slug } = await params;
-  const project = getProject(slug);
-  if (!project) notFound();
+/**
+ * The page itself never reads the URL, so its shell is shared by every case study and prefetches instantly.
+ * The slug-specific part sits behind <Suspense>; it is cached, so links with `prefetch` resolve it before the click.
+ */
+export default function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+  return (
+    <PageTransition>
+      <Suspense fallback={<div className="min-h-svh" aria-hidden="true" />}>
+        <CaseStudyFromParams params={params} />
+      </Suspense>
+    </PageTransition>
+  );
+}
 
+async function CaseStudyFromParams({ params }: Pick<PageProps<"/work/[slug]">, "params">) {
+  const { slug } = await params;
+  if (!getProject(slug)) notFound();
+  return <CaseStudy slug={slug} />;
+}
+
+async function CaseStudy({ slug }: { slug: string }) {
+  "use cache";
+  const project = getProject(slug)!;
   // Each case study body is an MDX file with the same slug.
   const { default: Body } = await import(`@/content/work/${project.slug}.mdx`);
   const next = getNextProject(project.slug);
 
   return (
-    <PageTransition>
+    <>
       <article>
         <PageHeader eyebrow={project.category} title={project.title}>
           {project.summary}
@@ -85,6 +104,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </article>
 
       <NextProject project={next} />
-    </PageTransition>
+    </>
   );
 }

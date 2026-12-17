@@ -6,7 +6,7 @@ import { ProjectMedia } from "@/components/work/ProjectMedia";
 export function NextProject({ project }: { project: Project }) {
   return (
     <section aria-label="Next project" className="border-t border-line">
-      <Link href={`/work/${project.slug}`} className="group container-x grid items-center gap-10 py-20 md:grid-cols-12" data-cursor="Next">
+      <Link prefetch href={`/work/${project.slug}`} className="group container-x grid items-center gap-10 py-20 md:grid-cols-12" data-cursor="Next">
         <div className="md:col-span-7">
           <p className="label mb-6">Next case study</p>
           <p className="display-tight text-[length:var(--text-mega)] font-semibold transition-colors duration-500 group-hover:text-heat">
