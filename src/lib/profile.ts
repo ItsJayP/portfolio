@@ -36,8 +36,8 @@ export const experience: Role[] = [
 export const stack: { group: string; items: string[] }[] = [
   { group: "Frontend", items: ["React", "Next.js", "Vite", "TypeScript", "Tailwind CSS", "GSAP"] },
   { group: "Backend", items: ["Django REST Framework", "Python", "Node.js", "REST API design", "Prisma"] },
-  { group: "Data", items: ["SQL", "MySQL", "MongoDB", "Power BI", "Data analytics"] },
-  { group: "Automation", items: ["Power Automate"] },
-  { group: "Ship", items: ["Git", "Docker", "Vercel", "Stripe", "Auth"] },
-  { group: "Also fluent", items: ["Java", "JavaScript", "HTML & CSS", "OpenAI API"] },
+  { group: "Data", items: ["SQL", "MongoDB", "Power BI", "Data analytics"] },
+  { group: "Automation", items: ["Power Automate", "n8n"] },
+  { group: "Ship", items: ["Git", "Docker", "Vercel", "Stripe"] },
+  { group: "Also fluent", items: ["Java", "JavaScript", "HTML & CSS", "Bash"] },
 ];
