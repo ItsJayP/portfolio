@@ -5,11 +5,10 @@
 export const site = {
   name: "Jaykumar Patel",
   shortName: "Jay Patel",
-  role: "Full-Stack Software Engineer",
-  // TODO: set to your real domain once connected in Vercel (used for canonical URLs, OG, sitemap).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaypatel.vercel.app",
+  role: "Full-Stack Software Developer",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jay-patel.vercel.app",
   description:
-    "Jay Patel is a full-stack software engineer (React, Next.js, Django REST Framework) graduating in Computer Science from the University of Saskatchewan in December 2026.",
+    "Jay Patel is a full-stack software developer (React, Next.js, Django REST Framework) graduating in Computer Science from the University of Saskatchewan in December 2026.",
   location: {
     city: "Saskatoon",
     region: "SK",
@@ -17,8 +16,7 @@ export const site = {
     coords: "52.13°N 106.67°W",
     timeZone: "America/Regina",
   },
-  // TODO: confirm availability wording.
-  availability: "Open to full-time SWE roles from January 2027",
+  availability: "Open to full-time roles from January 2027",
   availabilityShort: "Available Jan 2027",
   email: "jay.patel.py@gmail.com",
   socials: {

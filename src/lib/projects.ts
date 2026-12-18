@@ -21,11 +21,11 @@ export const projects: Project[] = [
     slug: "canai-garage",
     title: "CanAI Garage",
     summary:
-      "Full-stack engineering on AI products at a Government of Canada innovation hub — React front ends on Django REST APIs, shipped to production.",
+      "Full-stack engineering and data work at a Government of Canada AI hub — React on Django REST APIs, Power BI analytics and Power Automate workflows.",
     year: "2025–26",
     role: "Full-Stack Developer Intern",
     category: "Internship · Government AI",
-    stack: ["React", "Next.js", "Vite", "TypeScript", "Django REST Framework", "Python"],
+    stack: ["React", "Next.js", "Vite", "TypeScript", "Django REST Framework", "Python", "Power BI", "Power Automate"],
     links: {},
     cover: null,
   },

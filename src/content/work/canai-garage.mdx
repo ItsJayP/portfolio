@@ -4,38 +4,97 @@ CanAI Garage is a Government of Canada AI innovation hub. From September 2025 to
 
 Most of this work is internal, so this case study describes the engineering — the shape of the system, the constraints and how I worked — rather than showing screens.
 
-<Todo>Name the product area or problem you worked on in a way you're cleared to share (e.g. "an internal tool that helps analysts triage documents with LLMs"). One concrete sentence beats three vague ones.</Todo>
+One of the projects I worked on involved parsing and scoring intake data using AI models and help users make informed decisions in hiring process. I mainly helped in Frontend development, creating APIs and creating Authentication system which was done in Vite and Django. 
+
+I also helped with initial product designing, product testing and DevOps tasks such as code cleaning, resolving merge conflicts, PR reviews and git repository management.
 
 </Section>
 
 <Section n="02" title="The stack">
 
 <Flow
-  steps={["React (Vite / Next.js)", "Django REST Framework API", "Python services", "Database"]}
+  steps={["Database", "Python services", "Django REST Framework API", "React (Vite / Next.js)"]}
   side={["AI / ML models", "Auth", "CI"]}
   caption="High-level shape — simplified and anonymised."
 />
 
-The front ends were React — Vite for internal single-page tools, Next.js where routing and server rendering earned their keep. Behind them sat **Django REST Framework** APIs: serializers as the contract between the two halves, viewsets and permissions for access control.
-
-<Todo>Edit the diagram to match reality (DB engine, model hosting, auth provider, CI). Remove anything you can't disclose.</Todo>
+The front ends were React — Vite for internal single-page tools and routing. Behind them sat **Django REST Framework** APIs: serializers as the contract between the two halves, viewsets and permissions for access control.
 
 </Section>
 
-<Section n="03" title="How I worked">
+<Section n="03" title="Data and automation">
+
+The role wasn't only code. I also worked on the data side of the hub:
+
+- **Power BI dashboards and reports.** Cleaning and modelling the data, then building reports that answered the questions people were actually asking. Analysis first, visuals second.
+- **Data analytics.** Digging into the numbers to find trends and gaps, and presenting them in a form non-technical stakeholders could act on.
+- **Power Automate workflows.** Replacing repetitive manual steps with automated flows between the Microsoft 365 tools the team already used.
+
+</Section>
+
+<Section n="04" title="How I worked">
 
 - **End to end ownership.** I took features from ticket to production: API design, serializers and permissions on the Django side, then the React UI and its loading, empty and error states.
 - **Contract first.** Agreeing on request/response shapes before writing either side kept front-end and back-end work unblocked in parallel.
 - **Government constraints are design constraints.** Security review, accessibility and data handling weren't afterthoughts; they shaped what we built.
 
-<Todo>Add 2–3 specific technical challenges you solved (e.g. a slow endpoint you profiled, a permission model you designed, a flaky test suite you fixed) — each as problem → what you did → result.</Todo>
+<Examples>
+
+<Example n="01" title="Designing the authentication system" tags={["Django REST Framework", "Vite", "React", "Permissions", "Protected routes"]}>
+
+I designed authentication across both halves of the app: the Django side that issues and checks credentials and enforces permissions on every endpoint, and the Vite front end that handles sign-in, keeps the session and guards protected routes. Owning both ends meant the security model was decided once and applied consistently, instead of being patched together at the seams.
+
+</Example>
+
+<Example n="02" title="From paper sketches to a shipped interface" steps={["Paper sketches", "Figma", "React + Vite"]}>
+
+Quick paper sketches to explore layouts cheaply, Figma to turn the strongest one into a real design, then the production build. Throwing away a sketch costs nothing; throwing away a built screen costs days, so the iteration happened early.
+
+</Example>
+
+<Example n="03" title="Keeping the codebase and repo healthy" tags={["Refactoring", "PR reviews", "Merge conflicts", "Git branching"]}>
+
+The work that keeps a team moving: cleaning up and refactoring code, reviewing pull requests, resolving merge conflicts, and managing the Git repository and its branches so parallel work merged cleanly.
+
+</Example>
+
+</Examples>
 
 </Section>
 
-<Section n="04" title="Results">
+<Section n="05" title="Results">
 
-<Todo>Quantify at least one outcome: features shipped, users or teams served, latency or load time improved, test coverage added, hours saved. Recruiters skim for numbers.</Todo>
+A year of shipping across the whole stack, from the first sketch to production, and from raw data to the reports built on it.
 
-What I took away: shipping inside a large organisation is mostly about clarity — clear API contracts, clear pull requests, and clear communication about trade-offs.
+<Outcomes
+  items={[
+    {
+      label: "Authentication",
+      value: "Built end to end",
+      text: "An auth system designed and shipped across the Django API and the Vite front end: one security model, enforced on every endpoint and every protected route.",
+    },
+    {
+      label: "Interfaces",
+      value: "Sketch to ship",
+      text: "Front ends taken from paper sketches through Figma to production React + Vite builds, with design decisions settled before code was written.",
+    },
+    {
+      label: "Data",
+      value: "Power BI",
+      text: "10+ Dashboards and reports backed by hands-on data analysis, giving the team a clearer read on its numbers.",
+    },
+    {
+      label: "Automation",
+      value: "Manual → automated",
+      text: "Repetitive workflows replaced with Power Automate flows, so recurring tasks run themselves.",
+    },
+  ]}
+/>
+
+<Callout label="What I took away">
+
+Shipping inside a large organisation is mostly about clarity: clear API contracts, clear pull requests, and clear communication about trade-offs.
+
+</Callout>
 
 </Section>

@@ -314,17 +314,25 @@ html.is-loading {
   color: var(--frost);
   font-weight: 600;
 }
-.case-prose ul,
-.case-prose ol {
+/* Element styles below skip anything inside .not-prose, so custom MDX components
+   (Flow, Examples) keep full control of their own lists and headings. */
+.case-prose h3:not(.not-prose, .not-prose *) {
+  color: var(--frost);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
+}
+.case-prose :is(ul, ol):not(.not-prose, .not-prose *) {
   padding-left: 1.25em;
 }
-.case-prose ul {
+.case-prose ul:not(.not-prose, .not-prose *) {
   list-style: none;
 }
-.case-prose ul > li {
+.case-prose ul:not(.not-prose, .not-prose *) > li {
   position: relative;
 }
-.case-prose ul > li::before {
+.case-prose ul:not(.not-prose, .not-prose *) > li::before {
   content: "";
   position: absolute;
   left: -1.1em;
@@ -334,10 +342,10 @@ html.is-loading {
   border-radius: 999px;
   background: var(--heat);
 }
-.case-prose ol {
+.case-prose ol:not(.not-prose, .not-prose *) {
   list-style: decimal;
 }
-.case-prose li + li {
+.case-prose li:not(.not-prose, .not-prose *) + li {
   margin-top: 0.5em;
 }
 .case-prose code {
@@ -346,13 +354,6 @@ html.is-loading {
   background: var(--ink-2);
   border: 1px solid var(--line);
   padding: 0.1em 0.35em;
-}
-.case-prose h3 {
-  color: var(--frost);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin-top: 2em;
 }
 
 /* SplitText line masks clip overflow; let them overhang so descenders (g, y, p) aren't cut

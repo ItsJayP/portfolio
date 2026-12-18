@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
-import { Section, Flow, Callout, Facts, Todo } from "@/components/case-study/mdx";
+import { Section, Flow, Callout, Facts, Todo, Examples, Example, Outcomes } from "@/components/case-study/mdx";
 
 // Required by @next/mdx in the App Router. Maps markdown elements + custom components.
 const components: MDXComponents = {
@@ -9,6 +9,9 @@ const components: MDXComponents = {
   Callout,
   Facts,
   Todo,
+  Examples,
+  Example,
+  Outcomes,
   a: ({ href = "", children, ...props }) =>
     href.startsWith("/") ? (
       <Link href={href} className="link-draw text-frost" {...props}>

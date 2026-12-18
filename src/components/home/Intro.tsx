@@ -19,6 +19,7 @@ export function Intro() {
           </h2>
         </div>
         <div className="lg:col-span-9">
+          {/* #TODO: Add a hidden layer for caffeine */}
           <ScrubWords className="text-[length:var(--text-lead)] leading-[1.12] tracking-[-0.03em] text-balance">
             Computer Science at the University of Saskatchewan, graduating December 2026. A year shipping
             production React and Django REST at CanAI Garage, a Government of Canada AI hub. I like to read books,

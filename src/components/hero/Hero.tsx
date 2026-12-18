@@ -128,7 +128,7 @@ export function Hero() {
             data-hero-fade
             className="max-w-[22ch] font-serif text-[clamp(1.6rem,3.2vw,3rem)] leading-[1.05] tracking-[-0.01em] md:col-span-6 md:col-start-7"
           >
-            Software engineer building the whole stack — from <em>database schema</em> to{" "}
+            Software developer building the whole stack — from <em>database schema</em> to{" "}
             <em className="text-heat">the last pixel.</em>
           </p>
         </div>
@@ -140,7 +140,7 @@ export function Hero() {
             className="hero-title display-tight -ml-[0.04em] text-[clamp(5.5rem,30vw,12rem)] font-semibold md:text-[length:var(--text-display)]"
           >
             <span className="block md:inline">Jay</span> <span className="block md:inline">Patel</span>
-            <span className="sr-only">, full-stack software engineer</span>
+            <span className="sr-only">, full-stack software developer</span>
           </h1>
           <div className="label mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
             <span data-hero-fade className="flex items-center gap-2 text-frost">
